@@ -24,9 +24,13 @@ def validate(text):
         raise ValueError("entry must not be only whitespace")
     if len(cleaned) > 280:
         raise ValueError("entry must be at most 280 characters")
+    if "\n" in cleaned or "\r" in cleaned:
+        raise ValueError("entry must be a single block of text")
     parts = [p.strip() for p in re.split(r"[.!?]", cleaned) if p.strip()]
     if len(parts) != 2:
         raise ValueError("entry must contain exactly two sentences")
+    if len(parts[0]) < 10 or len(parts[1]) < 10:
+        raise ValueError("each sentence must carry real content")
     if not cleaned.endswith((".", "!", "?")):
         raise ValueError("entry must end with sentence punctuation")
     return True
